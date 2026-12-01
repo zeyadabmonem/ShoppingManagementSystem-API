@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ShoppingSystem.API/ShoppingSystem.API.csproj" />
+  <Project Path="ShoppingSystem.BLL/ShoppingSystem.BLL.csproj" />
+  <Project Path="ShoppingSystem.DAL/ShoppingSystem.DAL.csproj" />
+</Solution>
