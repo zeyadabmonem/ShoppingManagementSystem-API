@@ -3,9 +3,9 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace ShoppingSystem.DAL.Data.Configurations
+namespace ShoppingSystem.DAL.Configurations
 {
-    internal class ProductConfiguration 
+    public class ProductConfiguration 
     {
     }
 }

@@ -1,5 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using ShoppingSystem.DAL.Data;
+using ShoppingSystem.BLL.Services;
+using ShoppingSystem.BLL.Interfaces;
+using ShoppingSystem.BLL;
 namespace ShoppingSystem.API
 {
     public class Program
@@ -10,30 +13,34 @@ namespace ShoppingSystem.API
 
             // Add services to the container.
 
-            builder.Services.AddControllers();
-            // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-            builder.Services.AddOpenApi();
+            // OpenAPI-Swagger
+            builder.Services.AddEndpointsApiExplorer();
+            builder.Services.AddSwaggerGen();
 
+            // Controllers
+            builder.Services.AddControllers();   
+            
             // Add DbContext
             builder.Services.AddDbContext<AppDbContext>
                 (options => options.UseSqlServer
                 (builder.Configuration.GetConnectionString
                 ("DefaultConnection")));
-
+           
+            // Services
+            builder.Services.AddBLLServices();
 
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
-                app.MapOpenApi();
+                // SwaggerUI
+                app.UseSwagger();
+                app.UseSwaggerUI();
             }
 
             app.UseHttpsRedirection();
-
             app.UseAuthorization();
-
-
             app.MapControllers();
 
             app.Run();

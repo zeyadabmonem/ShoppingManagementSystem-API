@@ -1,0 +1,13 @@
+﻿using ShoppingSystem.BLL.DTOs.Categories;
+using ShoppingSystem.DAL.Data;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace ShoppingSystem.BLL.Interfaces
+{
+    public interface ICategoryService
+    {
+        Task<CategoryResponseDTO> CreateAsync(CreateCategoryDTO dto);
+    }
+}

@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using ShoppingSystem.DAL.Entities;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -7,11 +8,9 @@ namespace ShoppingSystem.DAL.Data
 {
     public class AppDbContext : DbContext
     {
-        public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
-        {
-        }
-
-        protected AppDbContext()
+        protected AppDbContext() { }
+        public AppDbContext(DbContextOptions<AppDbContext> options) 
+            : base(options)
         {
         }
 
@@ -23,5 +22,10 @@ namespace ShoppingSystem.DAL.Data
                 (typeof(AppDbContext).Assembly);
 
         }
+
+        // DbSets
+        public DbSet<Product> Products { get; set; }
+        public DbSet<Category> Categories { get; set; }
+        public DbSet<ProductCategory> ProductCategories { get; set; }
     }
 }
