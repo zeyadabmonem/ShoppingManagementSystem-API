@@ -47,7 +47,7 @@ namespace ShoppingSystem.API.Controllers
         [HttpPut("{id:int}")]
         public async Task<IActionResult> Update(int id, UpdateCategoryDTO dto)
         {
-            var result = _categoryService.UpdateAsync(id, dto);
+            var result = await _categoryService.UpdateAsync(id, dto);
 
             if (result == null)
                 return NotFound();
