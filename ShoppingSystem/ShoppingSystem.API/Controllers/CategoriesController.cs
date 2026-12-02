@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using ShoppingSystem.BLL.Interfaces;
 using ShoppingSystem.BLL.DTOs.Categories;
+using Microsoft.AspNetCore.Http.Metadata;
 
 namespace ShoppingSystem.API.Controllers
 {
@@ -26,7 +27,6 @@ namespace ShoppingSystem.API.Controllers
                 new { id = result.Id },
                 result);
         }
-
         [HttpGet("{id:int}")]
         public async Task<IActionResult> GetById(int id)
         {
@@ -43,6 +43,26 @@ namespace ShoppingSystem.API.Controllers
             var result = await _categoryService.GetAllAsync();
 
             return Ok(result);
+        }
+        [HttpPut("{id:int}")]
+        public async Task<IActionResult> Update(int id, UpdateCategoryDTO dto)
+        {
+            var result = _categoryService.UpdateAsync(id, dto);
+
+            if (result == null)
+                return NotFound();
+
+            return Ok(result);
+        }
+        [HttpDelete("{id:int}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var result = await _categoryService.DeleteAsync(id);
+
+            if (!result)
+                return NotFound();
+
+            return NoContent();
         }
     }
 }

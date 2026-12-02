@@ -11,5 +11,7 @@ namespace ShoppingSystem.BLL.Interfaces
         Task<CategoryResponseDTO> CreateAsync(CreateCategoryDTO dto);
         Task<List<CategoryResponseDTO>> GetAllAsync();
         Task<CategoryResponseDTO> GetByIdAsync(int id);
+        Task<CategoryResponseDTO> UpdateAsync(int id, UpdateCategoryDTO dto);
+        Task<bool> DeleteAsync(int id);
     }
 }

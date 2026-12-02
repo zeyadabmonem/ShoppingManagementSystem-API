@@ -46,7 +46,7 @@ namespace ShoppingSystem.BLL.Services
                 Name = category.Name,
                 Description = category.Description
             };
-        }      
+        }
         public async Task<List<CategoryResponseDTO>> GetAllAsync()
         {
             var categories = 
@@ -77,5 +77,61 @@ namespace ShoppingSystem.BLL.Services
             };
         }
 
+        public async Task<CategoryResponseDTO> UpdateAsync(int id, UpdateCategoryDTO dto)
+        {
+            // Check If Exist
+            var category = await _context.Categories.FindAsync(id);
+
+            if (category == null)
+                return null;
+
+            // Check New Name To avoid Duplication
+            var duplicateExists =
+                await _context.Categories
+                .AnyAsync(x => x.Name == dto.Name && x.Id != id);
+
+            if (duplicateExists)
+                throw new InvalidOperationException("Category name already exists.");
+
+            // UpdateRequestDTO To entity
+            category.Name = dto.Name;
+            category.Description = dto.Description;
+
+            // Save In DB
+            await _context.SaveChangesAsync();
+
+            // Entity To ResponseDTO 
+            return new CategoryResponseDTO
+            {
+                Id = category.Id,
+                Name = category.Name,
+                Description = category.Description
+            };
+        }
+
+        public async Task<bool> DeleteAsync(int id)
+        {
+            // Find in DB and Check If Exists
+            var category = 
+                await _context.Categories.FindAsync(id);
+
+            if (category == null)
+                return false;
+
+            // Check if has products and throw Exception if yes
+            var hasProducts = await _context.ProductCategories
+                .AnyAsync(pc => pc.CategoryId == id);
+
+            if (hasProducts)
+                throw new InvalidOperationException("Cannot delete a category linked to products.");
+
+            // Remove entity from DB
+            _context.Categories.Remove(category);
+
+            // Save Changes In DB
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
     }
 }
