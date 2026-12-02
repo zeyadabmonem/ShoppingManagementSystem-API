@@ -3,6 +3,8 @@ using ShoppingSystem.DAL.Data;
 using ShoppingSystem.BLL.Services;
 using ShoppingSystem.BLL.Interfaces;
 using ShoppingSystem.BLL;
+using ShoppingSystem.API.Middleware;
+using ShoppingSystem.DAL;
 namespace ShoppingSystem.API
 {
     public class Program
@@ -39,8 +41,12 @@ namespace ShoppingSystem.API
                 app.UseSwaggerUI();
             }
 
+            app.UseMiddleware<GlobalExceptionMiddleware>();
+
             app.UseHttpsRedirection();
+
             app.UseAuthorization();
+            
             app.MapControllers();
 
             app.Run();

@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace ShoppingSystem.DAL.Configurations
+namespace ShoppingSystem.BLL.DTOs.Common
 {
-    public class CategoryConfiguration
+    internal class PagedResponseDTO
     {
     }
 }
