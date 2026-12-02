@@ -47,10 +47,10 @@ namespace ShoppingSystem.BLL.Services
                 Description = category.Description
             };
         }      
-        public Task<List<CategoryResponseDTO>> GetAllAsync()
+        public async Task<List<CategoryResponseDTO>> GetAllAsync()
         {
             var categories = 
-                _context.Categories.AsNoTracking().ToListAsync();
+                await _context.Categories.AsNoTracking().ToListAsync();
 
             return categories.Select(x => new CategoryResponseDTO
             {
@@ -60,10 +60,10 @@ namespace ShoppingSystem.BLL.Services
 
             }).ToList();
         }
-        public Task<CategoryResponseDTO> GetByIdAsync(int id)
+        public async Task<CategoryResponseDTO> GetByIdAsync(int id)
         {
             var category =
-                _context.Categories.AsNoTracking()
+                await _context.Categories.AsNoTracking()
                 .FirstOrDefaultAsync(x => x.Id == id);
 
             if (category == null)
