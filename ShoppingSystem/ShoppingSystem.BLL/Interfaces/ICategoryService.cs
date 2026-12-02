@@ -9,5 +9,7 @@ namespace ShoppingSystem.BLL.Interfaces
     public interface ICategoryService
     {
         Task<CategoryResponseDTO> CreateAsync(CreateCategoryDTO dto);
+        Task<List<CategoryResponseDTO>> GetAllAsync();
+        Task<CategoryResponseDTO> GetByIdAsync(int id);
     }
 }

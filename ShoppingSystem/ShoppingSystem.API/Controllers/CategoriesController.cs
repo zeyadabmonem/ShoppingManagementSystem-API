@@ -30,7 +30,19 @@ namespace ShoppingSystem.API.Controllers
         [HttpGet("{id:int}")]
         public async Task<IActionResult> GetById(int id)
         {
-            return Ok();
+            var result = await _categoryService.GetByIdAsync(id);
+
+            if (result == null)
+                return NotFound();
+
+            return Ok(result);
+        }
+        [HttpGet]
+        public async Task<IActionResult> GetAll()
+        {
+            var result = await _categoryService.GetAllAsync();
+
+            return Ok(result);
         }
     }
 }

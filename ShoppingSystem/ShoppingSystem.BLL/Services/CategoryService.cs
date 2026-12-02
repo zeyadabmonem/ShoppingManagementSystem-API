@@ -16,17 +16,17 @@ namespace ShoppingSystem.BLL.Services
         {
             this._context = context;
         }
-        async Task<CategoryResponseDTO> CreateAsync(CreateCategoryDTO dto)
+        public async Task<CategoryResponseDTO> CreateAsync(CreateCategoryDTO dto)
         {
             // Check Duplicates
-            var  exists = _context.Categories
+            var exists = _context.Categories
                 .Any(c => c.Name == dto.Name);
 
             if (exists)
                 throw new InvalidOperationException("Category already exists.");
 
 
-            // Map RequestDTO to Entity
+            // Map CreateRequestDTO to Entity
             var category = new Category
             {
                 Name = dto.Name,
@@ -36,6 +36,9 @@ namespace ShoppingSystem.BLL.Services
             // Add Entity To DB
             await _context.Categories.AddAsync(category);
 
+            // Save In DB
+            await _context.SaveChangesAsync();
+
             // Map Entity To ResponseDTO
             return new CategoryResponseDTO
             {
@@ -43,11 +46,36 @@ namespace ShoppingSystem.BLL.Services
                 Name = category.Name,
                 Description = category.Description
             };
+        }      
+        public Task<List<CategoryResponseDTO>> GetAllAsync()
+        {
+            var categories = 
+                _context.Categories.AsNoTracking().ToListAsync();
+
+            return categories.Select(x => new CategoryResponseDTO
+            {
+                Id = x.Id,
+                Name = x.Name,
+                Description = x.Description
+
+            }).ToList();
+        }
+        public Task<CategoryResponseDTO> GetByIdAsync(int id)
+        {
+            var category =
+                _context.Categories.AsNoTracking()
+                .FirstOrDefaultAsync(x => x.Id == id);
+
+            if (category == null)
+                return null;
+
+            return new CategoryResponseDTO()
+            {
+                Id = category.Id,
+                Name = category.Name,
+                Description = category.Description
+            };
         }
 
-        Task<CategoryResponseDTO> ICategoryService.CreateAsync(CreateCategoryDTO dto)
-        {
-            return CreateAsync(dto);
-        }
     }
 }
