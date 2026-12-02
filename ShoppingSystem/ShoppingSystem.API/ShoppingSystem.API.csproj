@@ -24,4 +24,8 @@
     <ProjectReference Include="..\ShoppingSystem.BLL\ShoppingSystem.BLL.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Extensions\" />
+  </ItemGroup>
+
 </Project>

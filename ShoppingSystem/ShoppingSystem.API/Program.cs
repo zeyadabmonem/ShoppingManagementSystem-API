@@ -30,6 +30,7 @@ namespace ShoppingSystem.API
            
             // Services
             builder.Services.AddBLLServices();
+            builder.Services.AddDALLServices();
 
             var app = builder.Build();
 

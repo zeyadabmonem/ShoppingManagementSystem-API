@@ -4,7 +4,7 @@ using System.Text;
 
 namespace ShoppingSystem.BLL.DTOs.Products
 {
-    internal class UpdateProductDTO
+    public class UpdateProductDTO
     {
     }
 }

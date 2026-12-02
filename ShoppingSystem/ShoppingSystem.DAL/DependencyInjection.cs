@@ -6,7 +6,7 @@ namespace ShoppingSystem.DAL
 {
     public static class DependencyInjection
     {
-        public static IServiceCollection AddBLLServices(this IServiceCollection services)
+        public static IServiceCollection AddDALLServices(this IServiceCollection services)
         {
             services.AddScoped<IProductRepository, ProductRepository>();
 

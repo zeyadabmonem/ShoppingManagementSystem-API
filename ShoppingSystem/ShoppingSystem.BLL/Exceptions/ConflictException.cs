@@ -4,7 +4,7 @@ using System.Text;
 
 namespace ShoppingSystem.BLL.Exceptions
 {
-    internal class ConflictExceptions
+    internal class ConflictException
     {
     }
 }

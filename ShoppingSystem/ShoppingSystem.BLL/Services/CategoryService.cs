@@ -122,7 +122,7 @@ namespace ShoppingSystem.BLL.Services
             var hasProducts = await _context.ProductCategories
                 .AnyAsync(pc => pc.CategoryId == id);
 
-            if (hasProducts)
+            if(hasProducts)
                 throw new InvalidOperationException("Cannot delete a category linked to products.");
 
             // Remove entity from DB

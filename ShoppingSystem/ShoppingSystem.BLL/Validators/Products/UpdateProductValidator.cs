@@ -4,7 +4,7 @@ using System.Text;
 
 namespace ShoppingSystem.BLL.Validators.Products
 {
-    internal class UpdateProductValidator
+    public class UpdateProductValidator
     {
     }
 }

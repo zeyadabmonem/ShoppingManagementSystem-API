@@ -4,7 +4,7 @@ using System.Text;
 
 namespace ShoppingSystem.BLL.Mapping
 {
-    internal class ProductProfile
+    public class ProductProfile
     {
     }
 }

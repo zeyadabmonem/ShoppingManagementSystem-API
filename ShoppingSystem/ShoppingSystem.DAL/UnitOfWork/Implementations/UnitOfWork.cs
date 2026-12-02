@@ -4,7 +4,7 @@ using System.Text;
 
 namespace ShoppingSystem.DAL.UnitOfWork.Implementations
 {
-    internal class UnitOfWork
+    public class UnitOfWork
     {
     }
 }

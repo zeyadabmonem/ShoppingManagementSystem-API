@@ -4,7 +4,7 @@ using System.Text;
 
 namespace ShoppingSystem.DAL.Repositories.Implementations
 {
-    internal class GenericRepository
+    public class GenericRepository
     {
     }
 }
