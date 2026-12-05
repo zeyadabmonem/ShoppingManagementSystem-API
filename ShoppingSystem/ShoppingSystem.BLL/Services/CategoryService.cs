@@ -76,7 +76,6 @@ namespace ShoppingSystem.BLL.Services
                 Description = category.Description
             };
         }
-
         public async Task<CategoryResponseDTO> UpdateAsync(int id, UpdateCategoryDTO dto)
         {
             // Check If Exist
@@ -108,7 +107,6 @@ namespace ShoppingSystem.BLL.Services
                 Description = category.Description
             };
         }
-
         public async Task<bool> DeleteAsync(int id)
         {
             // Find in DB and Check If Exists

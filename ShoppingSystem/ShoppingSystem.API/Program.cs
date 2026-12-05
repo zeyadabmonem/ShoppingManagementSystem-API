@@ -30,7 +30,7 @@ namespace ShoppingSystem.API
            
             // Services
             builder.Services.AddBLLServices();
-            builder.Services.AddDALLServices();
+            builder.Services.AddDALLServices(builder.Configuration);
 
             var app = builder.Build();
 
@@ -42,7 +42,7 @@ namespace ShoppingSystem.API
                 app.UseSwaggerUI();
             }
 
-            app.UseMiddleware<GlobalExceptionMiddleware>();
+            //app.UseMiddleware<GlobalExceptionMiddleware>();
 
             app.UseHttpsRedirection();
 

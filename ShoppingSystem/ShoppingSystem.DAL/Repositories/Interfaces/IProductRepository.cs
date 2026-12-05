@@ -10,6 +10,7 @@ namespace ShoppingSystem.DAL.Repositories.Interfaces
         Task<List<Product>> GetLowStockProductsAsync(int threshold);
         
         // Coming specific business logic methods needed
+
         // GetMostExpensiveProductsAsync()
         // GetProductsByCategoryAsync()
         // GetOutOfStockProductsAsync()
