@@ -16,9 +16,7 @@ namespace ShoppingSystem.BLL
         {
             services.AddScoped<ICategoryService, CategoryService>();
             services.AddScoped<IProductService, ProductService>();
-
             services.AddAutoMapper(cfg => { }, typeof(ProductProfile).Assembly);
-
             services.AddValidatorsFromAssembly(typeof(CreateProductValidator).Assembly);
 
             return services;

@@ -7,11 +7,11 @@ namespace ShoppingSystem.BLL.Interfaces
 {
     public interface IProductService
     {
-        Task<ProductResponseDTO> CreateAsync(CreateProductDTO dTO);
         Task<List<ProductResponseDTO>> GetAllAsync();
         Task<ProductResponseDTO> GetByIdAsync(int id);
+        Task<ProductResponseDTO> CreateAsync(CreateProductDTO dTO);
         Task<ProductResponseDTO> UpdateAsync(int id,UpdateProductDTO dTO);
-        Task<ProductResponseDTO> DeleteAsync(int id);
-        Task<List<ProductResponseDTO>> GetLowStockAsync();
+        Task DeleteAsync(int id);
+        Task<List<ProductResponseDTO>> GetLowStockAsync(int threshold);
     }
 }
