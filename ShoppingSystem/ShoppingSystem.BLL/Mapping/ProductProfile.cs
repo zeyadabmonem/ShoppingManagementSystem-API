@@ -7,10 +7,13 @@ using AutoMapper;
 
 namespace ShoppingSystem.BLL.Mapping
 {
-    public class ProductProfile
+    public class ProductProfile :Profile
     {
-        CreateMap<CreateProductDTO, Product>();
-        CreateMap<UpdateProductDTO,Product>();
-        CreateMap<Product,ProductResponseDTO>();
+        public ProductProfile()
+        {
+            CreateMap<CreateProductDTO, Product>();
+            CreateMap<UpdateProductDTO, Product>();
+            CreateMap<Product, ProductResponseDTO>();
+        }
     }
 }

@@ -21,16 +21,10 @@ namespace ShoppingSystem.API
 
             // Controllers
             builder.Services.AddControllers();   
-            
-            // Add DbContext
-            builder.Services.AddDbContext<AppDbContext>
-                (options => options.UseSqlServer
-                (builder.Configuration.GetConnectionString
-                ("DefaultConnection")));
            
             // Services
-            builder.Services.AddBLLServices();
             builder.Services.AddDALLServices(builder.Configuration);
+            builder.Services.AddBLLServices();
 
             var app = builder.Build();
 

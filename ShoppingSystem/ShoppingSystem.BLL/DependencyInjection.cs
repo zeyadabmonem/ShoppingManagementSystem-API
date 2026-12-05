@@ -1,11 +1,12 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using AutoMapper;
+using FluentValidation;
+using Microsoft.Extensions.DependencyInjection;
 using ShoppingSystem.BLL.Interfaces;
 using ShoppingSystem.BLL.Mapping;
 using ShoppingSystem.BLL.Services;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using FluentValidation;
+using ShoppingSystem.BLL.Validators.Products;
+using ShoppingSystem.DAL.UnitOfWork.Implementations;
+using ShoppingSystem.DAL.UnitOfWork.Interfaces;
 
 namespace ShoppingSystem.BLL
 {
@@ -15,8 +16,10 @@ namespace ShoppingSystem.BLL
         {
             services.AddScoped<ICategoryService, CategoryService>();
             services.AddScoped<IProductService, ProductService>();
-            services.AddAutoMapper(typeof(ProductProfile).Assembly);
-            services.AddValidatorsFromAssembly(typeof(ProductProfile).Assembly);
+
+            services.AddAutoMapper(cfg => { }, typeof(ProductProfile).Assembly);
+
+            services.AddValidatorsFromAssembly(typeof(CreateProductValidator).Assembly);
 
             return services;
         }

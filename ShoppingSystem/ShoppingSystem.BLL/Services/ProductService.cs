@@ -18,8 +18,11 @@ namespace ShoppingSystem.BLL.Services
         private readonly IMapper _mapper;
         private readonly IValidator<CreateProductDTO> _validator;
         private readonly ILogger<ProductService> _logger;
-
-        public ProductService(ILogger<ProductService> logger, IUnitOfWork unitOfWork = null, IMapper mapper = null, IValidator<CreateProductDTO> validator = null)
+        public ProductService(
+            ILogger<ProductService> logger,
+            IUnitOfWork unitOfWork,
+            IMapper mapper,
+            IValidator<CreateProductDTO> validator)
         {
             _logger = logger;
             _unitOfWork = unitOfWork;
@@ -36,24 +39,11 @@ namespace ShoppingSystem.BLL.Services
         }
         public async Task<ProductResponseDTO> CreateAsync(CreateProductDTO dTO)
         {
-            var validationResult = await _validator.ValidateAsync(dTO);
-            
-            if (!validationResult.IsValid)
-            {
-                // Handle validation errors
-                Console.WriteLine(validationResult.Errors);
-            }
-            var product = _mapper.Map<Product>(dTO);
-            var response = _mapper.Map<ProductResponseDTO>(Product);
-            return response;
+            throw new NotImplementedException();
         }
         public async Task<ProductResponseDTO> UpdateAsync(int id, UpdateProductDTO dTO)
         {
-            var product = await _unitOfWork.Products.GetByIdAsync(id);
-
-            var response = _mapper.Map(dTO, product);
-
-            return response;
+            throw new NotImplementedException();
         }
         public Task<ProductResponseDTO> DeleteAsync(int id)
         {
