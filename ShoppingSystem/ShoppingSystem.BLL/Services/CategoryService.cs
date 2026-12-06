@@ -139,7 +139,6 @@ namespace ShoppingSystem.BLL.Services
 
             return true;
         }
-
         public async Task<List<ProductResponseDTO>> GetProductsAsync(int categoryId)
         {
             // validate input 
@@ -160,9 +159,5 @@ namespace ShoppingSystem.BLL.Services
             return _mapper.Map<List<ProductResponseDTO>>(products);
         }
 
-        Task<List<CategoryResponseDTO>> ICategoryService.GetProductsAsync(int categoryId)
-        {
-            throw new NotImplementedException();
-        }
     }
 }
