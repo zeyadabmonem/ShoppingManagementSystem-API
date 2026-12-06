@@ -29,7 +29,6 @@ namespace ShoppingSystem.BLL.Services
             _updateValidator = updateValidator;
             _logger = logger;
         }
-
         public async Task<List<ProductResponseDTO>> GetAllAsync()
         {
             _logger.LogInformation("Getting all products.");
@@ -53,8 +52,10 @@ namespace ShoppingSystem.BLL.Services
         }
         public async Task<ProductResponseDTO> CreateAsync(CreateProductDTO dto)
         {
+            // Log information
             _logger.LogInformation("Creating a new product.");
 
+            // validate input 
             var validationResult = await _createValidator.ValidateAsync(dto);
 
             if (!validationResult.IsValid)
@@ -64,6 +65,7 @@ namespace ShoppingSystem.BLL.Services
                 );
             }
 
+            // satsfiy Business rule
             var normalizedSku = dto.SKU.Trim();
 
             var skuExists = await _unitOfWork.Products
@@ -76,19 +78,24 @@ namespace ShoppingSystem.BLL.Services
                 );
             }
 
+            // map dto to entity
             var product = _mapper.Map<Product>(dto);
 
             product.SKU = normalizedSku;
 
+            // add to db [tracked as added by change tracker]
             await _unitOfWork.Products.AddAsync(product);
-
+            
+            // save changes in db [actual adding in db]
             await _unitOfWork.SaveChangesAsync();
 
+            // log information
             _logger.LogInformation(
                 "Product created successfully with ID: {ProductId}",
                 product.Id
             );
 
+            // map entity to dto[api response]
             return _mapper.Map<ProductResponseDTO>(product);
         }
         public async Task<ProductResponseDTO> UpdateAsync(int id,UpdateProductDTO dto)
@@ -124,6 +131,7 @@ namespace ShoppingSystem.BLL.Services
                 );
             }
 
+            // mapping with old object and update on it {not creating new object}
             _mapper.Map(dto, product);
 
             product.SKU = normalizedSku;

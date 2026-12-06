@@ -36,7 +36,7 @@ namespace ShoppingSystem.API
                 app.UseSwaggerUI();
             }
 
-            //app.UseMiddleware<GlobalExceptionMiddleware>();
+            app.UseMiddleware<GlobalExceptionMiddleware>();
 
             app.UseHttpsRedirection();
 
