@@ -24,6 +24,8 @@ namespace ShoppingSystem.DAL.UnitOfWork.Implementations
 
         public IGenericRepository<Category> Categories => _categories ??= new GenericRepository<Category>(_context);
 
+        ICategoryRepository IUnitOfWork.Categories => throw new NotImplementedException();
+
         public async Task<int> SaveChangesAsync()
         {
             return await _context.SaveChangesAsync();

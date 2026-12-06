@@ -11,7 +11,6 @@ namespace ShoppingSystem.API.Controllers
     public class CategoriesController : ControllerBase
     {
         private readonly ICategoryService _categoryService;
-
         public CategoriesController(ICategoryService categoryService)
         {
             _categoryService = categoryService;
@@ -63,6 +62,14 @@ namespace ShoppingSystem.API.Controllers
                 return NotFound();
 
             return NoContent();
+        }
+
+        [HttpGet("{id:int}/products")]
+        public async Task<IActionResult> GetProducts(int id)
+        {
+            var result = await _categoryService.GetProductsAsync(id);
+
+            return Ok(result);
         }
     }
 }

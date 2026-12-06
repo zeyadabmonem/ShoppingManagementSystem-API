@@ -1,8 +1,12 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using AutoMapper;
+using Microsoft.EntityFrameworkCore;
 using ShoppingSystem.BLL.DTOs.Categories;
+using ShoppingSystem.BLL.DTOs.Products;
+using ShoppingSystem.BLL.Exceptions;
 using ShoppingSystem.BLL.Interfaces;
 using ShoppingSystem.DAL.Data;
 using ShoppingSystem.DAL.Entities;
+using ShoppingSystem.DAL.UnitOfWork.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -12,9 +16,13 @@ namespace ShoppingSystem.BLL.Services
     public class CategoryService : ICategoryService
     {
         private readonly AppDbContext _context;
-        public CategoryService(AppDbContext context)
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
+        public CategoryService(AppDbContext context, IUnitOfWork unitOfWork, IMapper mapper)
         {
             this._context = context;
+            _unitOfWork = unitOfWork;
+            _mapper = mapper;
         }
         public async Task<CategoryResponseDTO> CreateAsync(CreateCategoryDTO dto)
         {
@@ -130,6 +138,31 @@ namespace ShoppingSystem.BLL.Services
             await _context.SaveChangesAsync();
 
             return true;
+        }
+
+        public async Task<List<ProductResponseDTO>> GetProductsAsync(int categoryId)
+        {
+            // validate input 
+            var category = await _unitOfWork.Categories.GetByIdAsync(categoryId);
+
+            if (category is null)
+            {
+                throw new NotFoundException(
+                    $"Category with ID {categoryId} was not found."
+                );
+            }
+
+            // get related products
+            var products = await _unitOfWork.Categories.GetProductsByCategoryIdAsync(categoryId);
+
+            // map entities to dtos
+            // using AutoMapper
+            return _mapper.Map<List<ProductResponseDTO>>(products);
+        }
+
+        Task<List<CategoryResponseDTO>> ICategoryService.GetProductsAsync(int categoryId)
+        {
+            throw new NotImplementedException();
         }
     }
 }

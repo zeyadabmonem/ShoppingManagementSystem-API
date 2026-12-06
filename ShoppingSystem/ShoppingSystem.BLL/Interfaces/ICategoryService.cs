@@ -13,5 +13,7 @@ namespace ShoppingSystem.BLL.Interfaces
         Task<CategoryResponseDTO> GetByIdAsync(int id);
         Task<CategoryResponseDTO> UpdateAsync(int id, UpdateCategoryDTO dto);
         Task<bool> DeleteAsync(int id);
+
+        Task<List<CategoryResponseDTO>> GetProductsAsync(int categoryId);
     }
 }

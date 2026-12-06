@@ -8,8 +8,9 @@ namespace ShoppingSystem.DAL.UnitOfWork.Interfaces
 {
     public interface IUnitOfWork
     {
+        ICategoryRepository Categories { get; }
         IProductRepository Products { get; }
-        IGenericRepository<Category> Categories { get; }
+        //IGenericRepository<Category> Categories { get; }
 
         Task<int> SaveChangesAsync();
     }
