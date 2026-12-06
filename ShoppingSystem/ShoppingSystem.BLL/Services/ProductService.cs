@@ -136,7 +136,8 @@ namespace ShoppingSystem.BLL.Services
 
             product.SKU = normalizedSku;
 
-            _unitOfWork.Products.Update(product);
+            // Not important bcz change Tracker already track the entity when product called by {FindAsync} in {GetById}
+            //_unitOfWork.Products.Update(product);
 
             await _unitOfWork.SaveChangesAsync();
 
@@ -171,10 +172,8 @@ namespace ShoppingSystem.BLL.Services
         {
             if (threshold < 0)
             {
-                throw new ArgumentOutOfRangeException(
-                    nameof(threshold),
-                    "Threshold cannot be negative."
-                );
+                throw new FluentValidation.ValidationException(
+                "Threshold cannot be negative.");
             }
 
             _logger.LogInformation(

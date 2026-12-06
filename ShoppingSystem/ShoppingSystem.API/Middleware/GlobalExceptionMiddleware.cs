@@ -37,7 +37,7 @@ namespace ShoppingSystem.API.Middleware
             // pattern matching 
             var (statusCode, message) = exception switch
             {
-                ValidationException =>
+                FluentValidation.ValidationException =>
                     (StatusCodes.Status400BadRequest,
                      "One or more validation errors occurred."),
 
@@ -59,7 +59,7 @@ namespace ShoppingSystem.API.Middleware
 
             object response;
 
-            if (exception is ValidationException validationException)
+            if (exception is FluentValidation.ValidationException validationException)
             {
                 response = new
                 {

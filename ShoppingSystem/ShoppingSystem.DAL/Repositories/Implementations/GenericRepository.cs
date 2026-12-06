@@ -26,7 +26,7 @@ namespace ShoppingSystem.DAL.Repositories.Implementations
 
         public async Task<List<T>> GetAllAsync()
         {
-            return await _dbSet.ToListAsync();
+            return await _dbSet.AsNoTracking().ToListAsync();
         }
 
         public async Task AddAsync(T entity)
