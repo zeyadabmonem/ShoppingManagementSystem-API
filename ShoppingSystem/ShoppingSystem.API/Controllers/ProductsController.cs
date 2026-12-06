@@ -68,6 +68,16 @@ namespace ShoppingSystem.API.Controllers
             return Ok(result);
         }
     
+
+        [HttpGet("{id:int}/categories")]
+        public async Task<IActionResult> GetCategories(int id)
+        {
+            var result = await _productService.GetCategoriesAsync(id);
+
+            return Ok(result);
+        }
+    
+
     
     }
 }

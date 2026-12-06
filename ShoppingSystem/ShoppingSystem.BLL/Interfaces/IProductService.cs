@@ -1,4 +1,5 @@
-﻿using ShoppingSystem.BLL.DTOs.Products;
+﻿using ShoppingSystem.BLL.DTOs.Categories;
+using ShoppingSystem.BLL.DTOs.Products;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -13,5 +14,6 @@ namespace ShoppingSystem.BLL.Interfaces
         Task<ProductResponseDTO> UpdateAsync(int id,UpdateProductDTO dTO);
         Task DeleteAsync(int id);
         Task<List<ProductResponseDTO>> GetLowStockAsync(int threshold);
+        Task<List<CategoryResponseDTO>> GetCategoriesAsync(int productId);
     }
 }

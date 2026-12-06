@@ -8,9 +8,8 @@ namespace ShoppingSystem.DAL.Repositories.Interfaces
     public interface IProductRepository : IGenericRepository<Product>
     {
         Task<List<Product>> GetLowStockProductsAsync(int threshold);
+        Task<List<Category>> GetCategoriesByProductIdAsync(int productId);
         
-        // Coming specific business logic methods needed
-
         // GetMostExpensiveProductsAsync()
         // GetProductsByCategoryAsync()
         // GetOutOfStockProductsAsync()

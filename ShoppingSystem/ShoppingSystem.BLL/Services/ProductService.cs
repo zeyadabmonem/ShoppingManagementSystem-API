@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using FluentValidation;
 using Microsoft.Extensions.Logging;
+using ShoppingSystem.BLL.DTOs.Categories;
 using ShoppingSystem.BLL.DTOs.Products;
 using ShoppingSystem.BLL.Exceptions;
 using ShoppingSystem.BLL.Interfaces;
@@ -185,6 +186,30 @@ namespace ShoppingSystem.BLL.Services
                 .GetLowStockProductsAsync(threshold);
 
             return _mapper.Map<List<ProductResponseDTO>>(products);
+        }
+
+        public async Task<List<CategoryResponseDTO>> GetCategoriesAsync(int productId)
+        {
+            // validate input 
+            var product = await _unitOfWork.Products.GetByIdAsync(productId);
+
+            if (product is null)
+            {
+                throw new Exceptions.NotFoundException(
+                    $"Product with ID {productId} was not found.");
+            }
+
+            // get related categories
+            var categories = await _unitOfWork.Products.GetCategoriesByProductIdAsync(productId);
+
+            // map entities to dtos
+            return categories.Select(c => new CategoryResponseDTO
+            {
+                Id = c.Id,
+                Name = c.Name,
+                Description = c.Description
+            }).ToList();
+
         }
     }
 

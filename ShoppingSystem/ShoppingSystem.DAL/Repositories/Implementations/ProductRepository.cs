@@ -14,6 +14,16 @@ namespace ShoppingSystem.DAL.Repositories.Implementations
         public ProductRepository(AppDbContext context) :base(context)
         {
         }
+
+        public async Task<List<Category>> GetCategoriesByProductIdAsync(int productId)
+        {
+            return await _context.ProductCategories
+                .AsNoTracking()
+                .Where(pc => pc.ProductId == productId)
+                .Select(pc => pc.Category)
+                .ToListAsync();
+        }
+
         public async Task<List<Product>> GetLowStockProductsAsync(int threshold)
         {
             return await _dbSet
@@ -22,5 +32,6 @@ namespace ShoppingSystem.DAL.Repositories.Implementations
                 .OrderBy(p => p.Quantity)
                 .ToListAsync();
         }
+
     }
 }
